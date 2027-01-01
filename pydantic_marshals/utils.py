@@ -1,5 +1,5 @@
 from types import NoneType, UnionType
-from typing import Any, TypeVar, get_args, get_origin
+from typing import Any, TypeVar, Union, get_args, get_origin
 
 from pydantic import BaseModel
 
@@ -12,4 +12,6 @@ def is_subtype(maybe_type: Any, klass: type) -> bool:
 
 
 def is_optional(annotation: Any) -> bool:
-    return get_origin(annotation) == UnionType and NoneType in get_args(annotation)
+    return get_origin(annotation) in (UnionType, Union) and NoneType in get_args(
+        annotation
+    )
